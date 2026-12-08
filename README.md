@@ -1,79 +1,62 @@
 
 # Interactive System
 
-> Remove the instructions in block quotes before you submit.
-
-> Design, build, program, and test an Arduino-powered system that allows a user to control its behavior and receive meaningful feedback. Your system must have at least one intentional user input, two distinct states or operating modes, and at least one output device. Complete this README as you work. Keep your planning, testing evidence, and link to your video demonstration here.
-
 ## 1. System purpose
 
-- **Problem and real-world context:** TODO
-- **Target audience:** TODO
-- **What will the user do to interact with your system?** TODO
-- **How will the system respond, and why is that response useful or engaging?** TODO
+- **Problem and real-world context:** People need a way to listen to music, and several songs
+- **Target audience:** People who want to listen to music
+- **What will the user do to interact with your system?** They will press buttons to select the song they want to play
+- **How will the system respond, and why is that response useful or engaging?** It will respond by playing or stopping the song if they press a button
 
 ## 2. System design
 
 ### System diagram
 
-> Replace the TODOs with your own system details. Show how the user provides input, how the Arduino interprets that input and tracks the current state, and how the system provides feedback to the user. You may use a diagram or the simple flow below.
-
 ```text
-User input (TODO) → Arduino processing and state (TODO) → User feedback/output (TODO)
+User presses a button → Arduino checks if a song is already playing and which button was pressed → if a song is playing, it will stop, if a song isn't playing, the song correspoding to the pressed button will play
 ```
 
 ### Inputs and outputs
 
-> Identify each input and output device. Add or remove rows if you need. If a device uses several pins, list them all.
-
 | Device | Input or output | Arduino pin(s) | Analog or digital? |
 | --- | --- | --- | --- |
-| TODO | User input | TODO | TODO |
-| TODO | Output / feedback | TODO | TODO |
-| TODO | Additional input or output (if used) | TODO | TODO |
+| Buttons | User input | 8-10 | Digital |
+| Buzzers | Output / feedback | 3 & 5 | Digital |
 
 ### Decision table
 
-> Plan at least two meaningful system states or modes. Show what puts the system in each state, what the user can do in that state, and what feedback the system provides. Add rows for additional states or important interactions. Your sketch must track the current state using a variable or another clear mechanism.
+
 
 | Current state / mode | User input or condition | Next state / behavior | Output / user feedback |
 | --- | --- | --- | --- |
-| TODO | TODO | TODO | TODO |
-| TODO | TODO | TODO | TODO |
+| Not Playing | Button Press | Playing | Song isn't playing |
+| Playing | Button Press | Not Playing | Song is playing |
 
 ### Libraries
 
-> Identify each library your Arduino sketch uses and briefly explain what it helps the program do. Add rows as needed. If you used no libraries, write **None** for both columns.
 
 | Library | What it does in your program |
 | --- | --- |
-| TODO | TODO |
+| Pitches | List of notes assigned to integers |
+| Tone | Allows for multiple tones to be played |
 
 ## 3. Circuit design
 
-> Upload a screenshot of your circuit mocked up in TinkerCAD **or** a labeled circuit diagram. Identify all components, Arduino pins, power connections, and ground connections. Save the image in your repository and update the link below to match its filename.
-
-![Circuit diagram](TODO-circuit-diagram.png)
+![Circuit diagram](circuit.png)
 
 ## 4. Testing and revision
 
-> Test your working prototype under at least **three different conditions**, including normal operation and at least one user interaction that triggers a response or state change. Predict what should happen, then document what actually happens. Test more than one operating state.
-
 | Test | User action or condition | Expected response | Actual response |
 | --- | --- | --- | --- |
-| Normal operation | TODO | TODO | TODO |
-| Input or state change | TODO | TODO | TODO |
-| Another input or condition | TODO | TODO | TODO |
+| Normal operation | Button Press | Song Plays | Song Plays |
+| Input or state change | Button Press or song plays fully | Song Stops | Song Stops |
+| Another input or condition | Multiple Buttons Pressed | Picks One Song | Picks A Song Favoring Order |
 
 ### Revisions made to the system based on testing
 
-> Describe any changes you made based on your test results and test the affected behavior again. If you made no changes, explain why.
-
-- **Revision and reason:** TODO
-- **Result after testing the revision:** TODO
+- **Revision and reason:** None, the system functions as wanted
+- **Result after testing the revision:** N/A
 
 ## 5. Video demonstration
-
-> Replace the placeholder below with a link to your video. Introduce your system's purpose and target audience, demonstrate how a user interacts with it, show at least two operating states or modes, and explain the feedback the system provides. Use on-screen text or voice-over to explain how it works.
 
 [Video demo](https://youtube.com)
